@@ -10,3 +10,12 @@ class PlayerCallbackImpl(_0_GuessTheWord__POA.PlayerCallback):
         print(f"\n[Game Started] Game ID: {gameId}")
         self._game_state = "playing"
 
+
+    def onGameEnded(self, gameId, winnerUsername):
+        if winnerUsername:
+            print(f"\n[Game Over] Winner: {winnerUsername}")
+        else:
+            print("\n[Game Over] No winner this game")
+        self._game_state = "ended"
+
+
