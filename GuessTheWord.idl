@@ -1,0 +1,87 @@
+module GuessTheWord {
+  module exceptions {
+    exception InvalidCredentialsException { string message; };
+    exception InvalidTokenException { string message; };
+    exception UsernameAlreadyExistsException { string message; };
+    exception LetterAlreadyGuessedException { string message; };
+    exception NoGuessLeftException { string message; };
+    exception NotEnoughPlayersException { string message; };
+  };
+
+  struct PlayerInfo {
+    string username;
+    long gamesPlayed;
+    long wins;
+    string dateCreated;
+  };
+
+  typedef sequence<PlayerInfo> PlayerInfoList;
+  typedef sequence<char> GuessedLetters;
+
+  interface PlayerCallback {
+    void onGameStarted(in string gameId);
+    void onGameEnded(in string gameId, in string winnerUsername);
+    void onGameRoundStarted(in string gameId);
+    void onGameRoundEnded(in string gameId, in string winnerUsername);
+    void onSessionInvalidated();
+    void onGameResume();
+    void notifyNotEnoughPlayers();
+  };
+
+  interface AuthService {
+    string login(in string username, in string password)
+      raises (exceptions::InvalidCredentialsException);
+    void registerCallback(in string token, in PlayerCallback callback)
+      raises (exceptions::InvalidTokenException);
+    void logout(in string token)
+      raises (exceptions::InvalidTokenException);
+    string getUserRole(in string token);
+    boolean isTokenValid(in string token);
+    string getUsernameByToken(in string token);
+  };
+
+  interface GameService {
+    void joinLobby(in string token)
+      raises (exceptions::InvalidTokenException, exceptions::NotEnoughPlayersException);
+    void leaveLobby(in string token);
+    boolean isPlayerInGame(in string token)
+      raises (exceptions::InvalidTokenException);
+    string getMaskedWord(in string token)
+      raises (exceptions::InvalidTokenException);
+    long getRemainingLives(in string token)
+      raises (exceptions::InvalidTokenException);
+    long getTimeLeft(in string token)
+      raises (exceptions::InvalidTokenException);
+    long getCurrentRoundNumber(in string token)
+      raises (exceptions::InvalidTokenException);
+    long getCurrentWins(in string token)
+      raises (exceptions::InvalidTokenException);
+    GuessedLetters getGuessedLetters(in string token)
+      raises (exceptions::InvalidTokenException);
+    void guessLetter(in string token, in char letter)
+      raises (exceptions::InvalidTokenException,
+              exceptions::LetterAlreadyGuessedException,
+              exceptions::NoGuessLeftException);
+    PlayerInfoList getLeaderboard();
+  };
+
+  interface AdminService {
+    long getDefaultWaitingTime();
+    long getDefaultGameRoundDuration();
+    long getWaitingTime();
+    long getGameRoundDuration();
+    void setWaitingTime(in string token, in long waitingTime)
+      raises (exceptions::InvalidTokenException);
+    void setGameRoundDuration(in string token, in long roundDuration)
+      raises (exceptions::InvalidTokenException);
+    void createAccount(in string token, in string username, in string password)
+      raises (exceptions::InvalidTokenException, exceptions::UsernameAlreadyExistsException);
+    void editUsername(in string token, in string oldUsername, in string newUsername)
+      raises (exceptions::InvalidTokenException, exceptions::UsernameAlreadyExistsException);
+    void editPassword(in string token, in string username, in string newPassword)
+      raises (exceptions::InvalidTokenException);
+    void deleteAccount(in string token, in string username)
+      raises (exceptions::InvalidTokenException);
+    PlayerInfoList getPlayers();
+  };
+};
