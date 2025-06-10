@@ -37,6 +37,11 @@ class PlayerCallbackImpl(_0_GuessTheWord__POA.PlayerCallback):
         print("\n[Game Resumed]")
         self._game_state = "playing"
 
+    def notifyNotEnoughPlayers(self):
+        print("\n[Error] Not enough players joined the game")
+        self._game_state = "lobby"
+
+
 
 
 
