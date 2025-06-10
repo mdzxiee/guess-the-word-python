@@ -29,6 +29,11 @@ class PlayerCallbackImpl(_0_GuessTheWord__POA.PlayerCallback):
             print("\n[Round Over] No winner this round")
         self._game_state = "between_rounds"
 
+    def onSessionInvalidated(self):
+        print("\n[Session Invalidated] You have been logged out")
+        self._game_state = "disconnected"
+
+
 
 
 
