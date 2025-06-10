@@ -33,6 +33,11 @@ class PlayerCallbackImpl(_0_GuessTheWord__POA.PlayerCallback):
         print("\n[Session Invalidated] You have been logged out")
         self._game_state = "disconnected"
 
+    def onGameResume(self):
+        print("\n[Game Resumed]")
+        self._game_state = "playing"
+
+
 
 
 
