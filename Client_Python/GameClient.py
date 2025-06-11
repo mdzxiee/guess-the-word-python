@@ -39,4 +39,12 @@ class GameClient:
             self.callback_obj = self.callback_impl._this()
             self.token = self.auth_service.login(username, password)
 
+             self.auth_service.registerCallback(self.token, self.callback_obj)
+
+             self.username = self.auth_service.getUsernameByToken(self.token)
+             self.callback_impl.username = self.username
+            print(f"Logged in successfully as {self.username}")
+            return True
+
+
 
