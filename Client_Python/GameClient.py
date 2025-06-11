@@ -5,6 +5,7 @@ from omniORB import CORBA
 import GuessTheWord_idl
 from PlayerCallbackImpl import PlayerCallbackImpl
 
+
 class GameClient:
     def __init__(self, orb, auth_service, game_service):
         self.orb = orb
@@ -39,20 +40,16 @@ class GameClient:
             self.callback_obj = self.callback_impl._this()
             self.token = self.auth_service.login(username, password)
 
-             self.auth_service.registerCallback(self.token, self.callback_obj)
+            self.auth_service.registerCallback(self.token, self.callback_obj)
 
-             self.username = self.auth_service.getUsernameByToken(self.token)
-             self.callback_impl.username = self.username
+            self.username = self.auth_service.getUsernameByToken(self.token)
+            self.callback_impl.username = self.username
             print(f"Logged in successfully as {self.username}")
             return True
-
-except GuessTheWord_idl._0_GuessTheWord.exceptions.InvalidCredentialsException as e:
-print(f"Login failed: {e.message}")
-return False
-except GuessTheWord_idl._0_GuessTheWord.exceptions.InvalidTokenException as e:
-print(f"Callback registration failed: {e.message}")
-return False
-
-
-
+        except GuessTheWord_idl._0_GuessTheWord.exceptions.InvalidCredentialsException as e:
+            print(f"Login failed: {e.message}")
+            return False
+        except GuessTheWord_idl._0_GuessTheWord.exceptions.InvalidTokenException as e:
+            print(f"Callback registration failed: {e.message}")
+            return False
 
