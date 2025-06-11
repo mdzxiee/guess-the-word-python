@@ -46,5 +46,13 @@ class GameClient:
             print(f"Logged in successfully as {self.username}")
             return True
 
+except GuessTheWord_idl._0_GuessTheWord.exceptions.InvalidCredentialsException as e:
+print(f"Login failed: {e.message}")
+return False
+except GuessTheWord_idl._0_GuessTheWord.exceptions.InvalidTokenException as e:
+print(f"Callback registration failed: {e.message}")
+return False
+
+
 
 
