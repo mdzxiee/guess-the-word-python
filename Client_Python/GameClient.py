@@ -65,4 +65,14 @@ class GameClient:
                 return False
         return True
 
+    def is_token_valid(self):
+        if not self.token:
+            return False
+        try:
+            return self.auth_service.isTokenValid(self.token)
+        except Exception as e:
+            print(f"Error checking token validity: {str(e)}")
+            return False
+
+
 
