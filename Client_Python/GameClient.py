@@ -53,3 +53,16 @@ class GameClient:
             print(f"Callback registration failed: {e.message}")
             return False
 
+
+    def logout(self):
+        if self.token:
+            try:
+                self.auth_service.logout(self.token)
+                print("Logged out successfully")
+                return True
+            except GuessTheWord_idl._0_GuessTheWord.exceptions.InvalidTokenException as e:
+                print(f"Logout failed: {e.message}")
+                return False
+        return True
+
+
