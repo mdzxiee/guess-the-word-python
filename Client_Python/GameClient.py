@@ -83,6 +83,17 @@ class GameClient:
             print(f"Error getting user role: {str(e)}")
             return "player"
 
+    def is_player_in_game(self):
+        try:
+            return self.game_service.isPlayerInGame(self.token)
+        except GuessTheWord_idl._0_GuessTheWord.exceptions.InvalidTokenException as e:
+            print(f"Invalid session: {e.message}")
+            return False
+        except Exception as e:
+            print(f"Error checking game status: {str(e)}")
+            return False
+
+
 
 
 
