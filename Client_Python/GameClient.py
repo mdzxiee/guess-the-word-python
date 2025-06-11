@@ -93,7 +93,20 @@ class GameClient:
             print(f"Error checking game status: {str(e)}")
             return False
 
-    
+    def join_game(self):
+        try:
+            self.game_service.joinLobby(self.token)
+            print("Joined game lobby. Waiting for players...")
+            return True
+        except GuessTheWord_idl._0_GuessTheWord.exceptions.InvalidTokenException as e:
+            print(f"Invalid session: {e.message}")
+            return False
+        except GuessTheWord_idl._0_GuessTheWord.exceptions.NotEnoughPlayersException as e:
+            print(f"Not enough players: {e.message}")
+            return False
+
+
+
 
 
 
