@@ -1,3 +1,10 @@
+import threading
+import time
+import omniORB
+from omniORB import CORBA
+import GuessTheWord_idl
+from PlayerCallbackImpl import PlayerCallbackImpl
+
 class GameClient:
     def __init__(self, orb, auth_service, game_service):
         self.orb = orb
@@ -21,4 +28,15 @@ class GameClient:
         if not self._orb_thread:
             self._orb_thread = threading.Thread(target=orb_loop, daemon=True)
             self._orb_thread.start()
+
+    def login(self, username, password):
+        try:
+            self.callback_impl = PlayerCallbackImpl()
+            poa = self.orb.resolve_initial_references("RootPOA")
+            poa_manager = poa._get_the_POAManager()
+            poa_manager.activate()
+
+            self.callback_obj = self.callback_impl._this()
+            self.token = self.auth_service.login(username, password)
+
 
