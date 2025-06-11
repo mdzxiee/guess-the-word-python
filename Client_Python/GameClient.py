@@ -74,5 +74,15 @@ class GameClient:
             print(f"Error checking token validity: {str(e)}")
             return False
 
+    def get_user_role(self):
+        if not self.token:
+            return "player"
+        try:
+            return self.auth_service.getUserRole(self.token)
+        except Exception as e:
+            print(f"Error getting user role: {str(e)}")
+            return "player"
+
+
 
 
