@@ -83,6 +83,11 @@ class GameUI:
                     self.client.username = None
                     break
 
+                else:
+                    print("\nWaiting for game to start...")
+                    time.sleep(2)
+
+
 
 
 
