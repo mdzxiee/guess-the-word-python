@@ -178,6 +178,17 @@ class GameClient:
             print(f"No guesses left: {e.message}")
             return False
 
+    def get_guessed_letters(self):
+        try:
+            return self.game_service.getGuessedLetters(self.token)
+        except GuessTheWord_idl._0_GuessTheWord.exceptions.InvalidTokenException as e:
+            print(f"Invalid session: {e.message}")
+            return []
+        except Exception as e:
+            print(f"Error getting guessed letters: {str(e)}")
+            return []
+
+
 
 
 
