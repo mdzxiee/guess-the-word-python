@@ -42,6 +42,14 @@ class GameUI:
                 time_left = max(0, 30 - int(time.time() - round_start_time))
                 guessed_letters = self.client.get_guessed_letters()
 
+                print(f"\n--- ROUND {round_number} ---")
+                print(f"Word length: {len(masked_word)} letters")
+                print(f"Word: {masked_word}")
+                print(f"Lives left: {lives}")
+                print(f"Time left: {time_left} seconds")
+                print(f"Guessed letters: {', '.join(guessed_letters) if guessed_letters else 'None'}")
+
+
 
 
 
