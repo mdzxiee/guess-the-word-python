@@ -60,6 +60,11 @@ class GameUI:
                     print("Invalid input. Please enter a single alphabetical letter.")
                     continue
 
+                success = self.client.guess_letter(letter)
+                if not success:
+                    print("Try a different letter.")
+
+
 
 
 
