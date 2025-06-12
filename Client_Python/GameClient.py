@@ -114,6 +114,14 @@ class GameClient:
             print(f"Error leaving game: {str(e)}")
             return False
 
+    def get_masked_word(self):
+        try:
+            return self.game_service.getMaskedWord(self.token)
+        except GuessTheWord_idl._0_GuessTheWord.exceptions.InvalidTokenException as e:
+            print(f"Invalid session: {e.message}")
+            return None
+
+
 
 
 
