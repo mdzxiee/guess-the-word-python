@@ -20,6 +20,10 @@ class GameUI:
                 games = getattr(player, 'gamesPlayed', 0)
                 print(f"{i:<5}{username:<20}{wins:<10}{games:<10}")
 
+        except Exception as e:
+            print(f"Error loading leaderboard: {e}")
+
+
 
 
 
