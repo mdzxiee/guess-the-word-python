@@ -96,6 +96,13 @@ class GameUI:
                     if not self.client.login(username, password):
                         continue
 
+                    print(f"\nWelcome {self.client.username}!")
+                    print("1. Join Game")
+                    print("2. View Leaderboard")
+                    print("3. Logout")
+                    print("4. Exit")
+
+
 
 
 
