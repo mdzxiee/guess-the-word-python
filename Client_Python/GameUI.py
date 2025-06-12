@@ -87,6 +87,10 @@ class GameUI:
                     print("\nWaiting for game to start...")
                     time.sleep(2)
 
+        def run(self):
+            while self.client._running:
+
+
 
 
 
