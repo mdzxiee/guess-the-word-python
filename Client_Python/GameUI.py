@@ -49,6 +49,8 @@ class GameUI:
                 print(f"Time left: {time_left} seconds")
                 print(f"Guessed letters: {', '.join(guessed_letters) if guessed_letters else 'None'}")
 
+                letter = input("Guess a letter (or 'quit' to leave): ").strip().lower()
+
 
 
 
