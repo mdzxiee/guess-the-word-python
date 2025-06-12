@@ -15,6 +15,10 @@ class GameUI:
             print(f"{'Rank':<5}{'Username':<20}{'Wins':<10}{'Games':<10}")
 
             for i, player in enumerate(leaderboard[:5], 1):
+                username = getattr(player, 'username', 'N/A')
+                wins = getattr(player, 'wins', 0)
+                games = getattr(player, 'gamesPlayed', 0)
+
 
 
 
