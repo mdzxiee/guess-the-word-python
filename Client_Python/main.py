@@ -8,12 +8,14 @@ def main():
     try:
         orb = CORBA.ORB_init(sys.argv, CORBA.ORB_ID)
 
+        # Narrow GameService
         obj = orb.string_to_object("corbaloc:iiop:1.2@127.0.0.1:10000/GameService")
         game_service = obj._narrow(GuessTheWord_idl._0_GuessTheWord.GameService)
         if game_service is None:
             print("Failed to narrow GameService object reference")
             return
 
+        # Narrow AuthService
         auth_obj = orb.string_to_object("corbaloc:iiop:1.2@127.0.0.1:10000/AuthService")
         auth_service = auth_obj._narrow(GuessTheWord_idl._0_GuessTheWord.AuthService)
         if auth_service is None:
@@ -26,6 +28,6 @@ def main():
 
     except Exception as e:
         print(f"Error starting client: {e}")
-    if __name__ == "__main__":
-        main()
 
+if __name__ == "__main__":
+    main()
