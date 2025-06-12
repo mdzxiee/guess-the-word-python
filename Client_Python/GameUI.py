@@ -7,4 +7,8 @@ class GameUI:
     def display_leaderboard(self):
         try:
             leaderboard = self.client.get_leaderboard()
+            if not leaderboard:
+                print("No leaderboard data available")
+                return
+
 
