@@ -30,6 +30,8 @@ class GameUI:
         while True:
             state = self.client.callback_impl._game_state
 
+            if state == "playing_round":
+
 
 
 
