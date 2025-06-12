@@ -56,6 +56,11 @@ class GameUI:
                     print("Leaving game lobby...")
                     break
 
+                if len(letter) != 1 or not letter.isalpha():
+                    print("Invalid input. Please enter a single alphabetical letter.")
+                    continue
+
+
 
 
 
