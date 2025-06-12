@@ -77,6 +77,13 @@ class GameUI:
                     print("\nGame over. Returning to main menu.")
                     break
 
+                elif state == "disconnected":
+                    print("\nSession disconnected. Please log in again.")
+                    self.client.token = None
+                    self.client.username = None
+                    break
+
+
 
 
 
