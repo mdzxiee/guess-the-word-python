@@ -109,6 +109,11 @@ class GameUI:
                             self.game_loop()
                     elif choice == "2":
                         self.display_leaderboard()
+                    elif choice == "3":
+                        self.client.logout()
+                        self.client.token = None
+                        self.client.username = None
+
 
 
 
