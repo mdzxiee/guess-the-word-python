@@ -36,6 +36,13 @@ class GameUI:
                     self.client.callback_impl._game_state = "between_rounds"
                     continue
 
+                round_number = self.client.get_current_round_number()
+                masked_word = self.client.get_masked_word()
+                lives = self.client.get_remaining_lives()
+                time_left = max(0, 30 - int(time.time() - round_start_time))
+                guessed_letters = self.client.get_guessed_letters()
+
+
 
 
 
