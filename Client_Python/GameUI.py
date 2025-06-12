@@ -118,6 +118,9 @@ class GameUI:
                             self.client.logout()
                         print("Goodbye!")
                         self.client._running = False
+                    else:
+                        print("Invalid choice. Please try again.")
+
 
 
 
