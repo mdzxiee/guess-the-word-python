@@ -51,6 +51,12 @@ class GameUI:
 
                 letter = input("Guess a letter (or 'quit' to leave): ").strip().lower()
 
+                if letter == "quit":
+                    self.client.leave_game()
+                    print("Leaving game lobby...")
+                    break
+
+
 
 
 
