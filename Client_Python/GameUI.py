@@ -27,6 +27,10 @@ class GameUI:
         print("\nGame started! Type 'quit' anytime to leave the game.")
         round_start_time = time.time()
 
+        while True:
+            state = self.client.callback_impl._game_state
+
+
 
 
 
