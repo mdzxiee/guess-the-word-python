@@ -5,3 +5,5 @@ from GameClient import GameClient
 from GameUI import GameUI
 
 def main():
+    if __name__ == "__main__":
+        main()
