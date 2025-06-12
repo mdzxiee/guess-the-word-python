@@ -161,6 +161,15 @@ class GameClient:
             print(f"Error getting current wins: {str(e)}")
             return 0
 
+    def guess_letter(self, letter):
+        if not isinstance(letter, str) or len(letter) != 1:
+            print("Please provide a single character letter.")
+            return False
+        try:
+            self.game_service.guessLetter(self.token, letter)
+            return True
+
+
 
 
 
