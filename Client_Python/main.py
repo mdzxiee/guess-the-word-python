@@ -20,6 +20,8 @@ def main():
         return
 
     client = GameClient(orb, auth_service, game_service)
+    ui = GameUI(client)
+    ui.run()
 
     if __name__ == "__main__":
         main()
