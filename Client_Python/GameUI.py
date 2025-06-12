@@ -11,4 +11,8 @@ class GameUI:
                 print("No leaderboard data available")
                 return
 
+            print("\n=== LEADERBOARD ===")
+            print(f"{'Rank':<5}{'Username':<20}{'Wins':<10}{'Games':<10}")
+
+
 
