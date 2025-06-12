@@ -3,3 +3,8 @@ import time
 class GameUI:
     def __init__(self, game_client):
         self.client = game_client
+
+    def display_leaderboard(self):
+        try:
+            leaderboard = self.client.get_leaderboard()
+
