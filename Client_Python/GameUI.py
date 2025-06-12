@@ -23,6 +23,11 @@ class GameUI:
         except Exception as e:
             print(f"Error loading leaderboard: {e}")
 
+    def game_loop(self):
+        print("\nGame started! Type 'quit' anytime to leave the game.")
+        round_start_time = time.time()
+
+
 
 
 
