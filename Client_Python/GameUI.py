@@ -69,6 +69,15 @@ class GameUI:
                     time.sleep(2)
                     round_start_time = time.time()
 
+                elif state == "game_over":
+                    print("\nGame over! Returning to main menu.")
+                    break
+
+                elif state == "ended":
+                    print("\nGame over. Returning to main menu.")
+                    break
+
+
 
 
 
