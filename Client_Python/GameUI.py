@@ -102,6 +102,13 @@ class GameUI:
                     print("3. Logout")
                     print("4. Exit")
 
+                    choice = input("Choose an option: ").strip()
+
+                    if choice == "1":
+                        if self.client.join_game():
+                            self.game_loop()
+
+
 
 
 
