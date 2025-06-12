@@ -31,6 +31,11 @@ class GameUI:
             state = self.client.callback_impl._game_state
 
             if state == "playing_round":
+                if time.time() - round_start_time >= 30:
+                    print("\nTime's up for this round!")
+                    self.client.callback_impl._game_state = "between_rounds"
+                    continue
+
 
 
 
