@@ -14,5 +14,7 @@ class GameUI:
             print("\n=== LEADERBOARD ===")
             print(f"{'Rank':<5}{'Username':<20}{'Wins':<10}{'Games':<10}")
 
+            for i, player in enumerate(leaderboard[:5], 1):
+
 
 
