@@ -105,6 +105,16 @@ class GameClient:
             print(f"Not enough players: {e.message}")
             return False
 
+    def leave_game(self):
+        try:
+            self.game_service.leaveLobby(self.token)
+            print("Left the game lobby")
+            return True
+        except Exception as e:
+            print(f"Error leaving game: {str(e)}")
+            return False
+
+
 
 
 
