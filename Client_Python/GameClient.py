@@ -121,6 +121,14 @@ class GameClient:
             print(f"Invalid session: {e.message}")
             return None
 
+    def get_remaining_lives(self):
+        try:
+            return self.game_service.getRemainingLives(self.token)
+        except GuessTheWord_idl._0_GuessTheWord.exceptions.InvalidTokenException as e:
+            print(f"Invalid session: {e.message}")
+            return -1
+
+
 
 
 
