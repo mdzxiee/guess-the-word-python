@@ -107,6 +107,9 @@ class GameUI:
                     if choice == "1":
                         if self.client.join_game():
                             self.game_loop()
+                    elif choice == "2":
+                        self.display_leaderboard()
+
 
 
 
