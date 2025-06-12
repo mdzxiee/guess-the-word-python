@@ -89,6 +89,13 @@ class GameUI:
 
         def run(self):
             while self.client._running:
+                if not self.client.token:
+                    print("\n=== Guess The Word ===")
+                    username = input("Username: ").strip()
+                    password = input("Password: ").strip()
+                    if not self.client.login(username, password):
+                        continue
+
 
 
 
