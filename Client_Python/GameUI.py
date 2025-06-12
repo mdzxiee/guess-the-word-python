@@ -113,6 +113,12 @@ class GameUI:
                         self.client.logout()
                         self.client.token = None
                         self.client.username = None
+                    elif choice == "4":
+                        if self.client.token:
+                            self.client.logout()
+                        print("Goodbye!")
+                        self.client._running = False
+
 
 
 
