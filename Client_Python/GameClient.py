@@ -148,6 +148,20 @@ class GameClient:
             print(f"Error getting current round number: {str(e)}")
             return 0
 
+    def get_current_wins(self):
+        if not self.token:
+            print("Not logged in.")
+            return 0
+        try:
+            return self.game_service.getCurrentWins(self.token)
+        except GuessTheWord_idl._0_GuessTheWord.exceptions.InvalidTokenException as e:
+            print(f"Invalid token when getting current wins: {e.message}")
+            return 0
+        except Exception as e:
+            print(f"Error getting current wins: {str(e)}")
+            return 0
+
+
 
 
 
