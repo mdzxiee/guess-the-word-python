@@ -188,6 +188,15 @@ class GameClient:
             print(f"Error getting guessed letters: {str(e)}")
             return []
 
+    def get_leaderboard(self):
+        try:
+            leaderboard = self.game_service.getLeaderboard()
+            return leaderboard
+        except Exception as e:
+            print(f"Error getting leaderboard: {str(e)}")
+            return None
+
+
 
 
 
