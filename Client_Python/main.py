@@ -19,5 +19,7 @@ def main():
         print("Failed to narrow AuthService object reference")
         return
 
+    client = GameClient(orb, auth_service, game_service)
+
     if __name__ == "__main__":
         main()
