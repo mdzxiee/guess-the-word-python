@@ -18,6 +18,7 @@ class GameUI:
                 username = getattr(player, 'username', 'N/A')
                 wins = getattr(player, 'wins', 0)
                 games = getattr(player, 'gamesPlayed', 0)
+                print(f"{i:<5}{username:<20}{wins:<10}{games:<10}")
 
 
 
