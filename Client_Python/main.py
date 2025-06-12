@@ -13,5 +13,11 @@ def main():
         print("Failed to narrow GameService object reference")
         return
 
+    auth_obj = orb.string_to_object("corbaloc:iiop:1.2@127.0.0.1:10000/AuthService")
+    auth_service = auth_obj._narrow(GuessTheWord_idl._0_GuessTheWord.AuthService)
+    if auth_service is None:
+        print("Failed to narrow AuthService object reference")
+        return
+
     if __name__ == "__main__":
         main()
