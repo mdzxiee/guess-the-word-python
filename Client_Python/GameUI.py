@@ -64,6 +64,12 @@ class GameUI:
                 if not success:
                     print("Try a different letter.")
 
+                elif state == "between_rounds":
+                    print("\nWaiting for next round to start...")
+                    time.sleep(2)
+                    round_start_time = time.time()
+
+
 
 
 
