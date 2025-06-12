@@ -135,6 +135,20 @@ class GameClient:
             print(f"Invalid session: {e.message}")
             return -1
 
+    def get_current_round_number(self):
+        if not self.token:
+            print("Not logged in.")
+            return 0
+        try:
+            return self.game_service.getCurrentRoundNumber(self.token)
+        except GuessTheWord_idl._0_GuessTheWord.exceptions.InvalidTokenException as e:
+            print(f"Invalid token when getting current round number: {e.message}")
+            return 0
+        except Exception as e:
+            print(f"Error getting current round number: {str(e)}")
+            return 0
+
+
 
 
 
