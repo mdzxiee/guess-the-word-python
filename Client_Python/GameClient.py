@@ -128,6 +128,15 @@ class GameClient:
             print(f"Invalid session: {e.message}")
             return -1
 
+    def get_time_left(self):
+        try:
+            return self.game_service.getTimeLeft(self.token)
+        except GuessTheWord_idl._0_GuessTheWord.exceptions.InvalidTokenException as e:
+            print(f"Invalid session: {e.message}")
+            return -1
+
+
+
 
 
 
