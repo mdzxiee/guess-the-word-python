@@ -87,7 +87,7 @@ class GameUI:
                     print("\nWaiting for game to start...")
                     time.sleep(2)
 
-        def run(self):
+    def run(self):
             while self.client._running:
                 if not self.client.token:
                     print("\n=== Guess The Word ===")
@@ -120,28 +120,3 @@ class GameUI:
                         self.client._running = False
                     else:
                         print("Invalid choice. Please try again.")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
