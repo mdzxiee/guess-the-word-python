@@ -11,3 +11,8 @@ class GameUI:
         if not masked_word:
             return "_" * 13
         return ''.join(['_' if char == '*' else char for char in masked_word])
+
+    print("\n========= LEADERBOARD =========")
+    print(f"{'Rank':<5}{'Username':<20}{'Wins':<10}{'Games':<10}")
+    print("-" * 45)
+
