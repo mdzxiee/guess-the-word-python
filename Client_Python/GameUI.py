@@ -60,6 +60,15 @@ else:
         waiting_message_displayed = True
     time.sleep(0.5)
 
+print(f"\nWelcome, {self.client.username}!")
+print("------------------------------------")
+print("1. Join Game")
+print("2. View Leaderboard")
+print("3. Logout")
+print("4. Exit")
+print("------------------------------------")
+
+
 
 
 
