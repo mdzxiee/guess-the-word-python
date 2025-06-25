@@ -54,6 +54,12 @@ self.client.token = None
 self.client.username = None
 break
 
+else:
+    if not waiting_message_displayed:
+        print("\n[~] Waiting for the game to start...")
+        waiting_message_displayed = True
+    time.sleep(0.5)
+
 
 
 
