@@ -25,4 +25,19 @@ class GameUI:
         print(f"Guessed letters: {', '.join(guessed_letters) if guessed_letters else 'None'}")
         ...
 
+    if result == "already_guessed":
+        print(f"\nYou already guessed the letter '{letter}'. Try a different one.")
+    elif result == True:
+        self.current_masked_word = self.client.get_masked_word()
+        print(f"\n[✓] Good job! The word contains '{letter}'.")
+    elif result == "invalid_input":
+        print("[!] Invalid input. Enter a single letter.")
+    elif result == "no_guesses_left":
+        print("[✗] No guesses left for this round.")
+    elif result == "invalid_token":
+        ...
+    else:
+        print(f"\n[✗] Sorry, '{letter}' is not in the word.")
+
+
 
