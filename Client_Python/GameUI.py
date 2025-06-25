@@ -44,6 +44,17 @@ class GameUI:
     time.sleep(2)
     self.current_masked_word = None
 
+    elif state in ["game_over", "ended"]:
+    print("\n[×] Game over. Returning to main menu.")
+    break
+
+elif state == "disconnected":
+print("\n[!] Disconnected. Please log in again.")
+self.client.token = None
+self.client.username = None
+break
+
+
 
 
 
