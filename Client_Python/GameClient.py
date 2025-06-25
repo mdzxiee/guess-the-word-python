@@ -52,7 +52,9 @@ class GameClient:
         except GuessTheWord_idl._0_GuessTheWord.exceptions.InvalidTokenException as e:
             print(f"Callback registration failed: {e.message}")
             return False
-
+        except Exception as e:
+            print(f"Unexpected error during login: {e}")
+            return False
 
     def logout(self):
         if self.token:
@@ -104,6 +106,9 @@ class GameClient:
         except GuessTheWord_idl._0_GuessTheWord.exceptions.NotEnoughPlayersException as e:
             print(f"Not enough players: {e.message}")
             return False
+        except Exception as e:
+            print(f"Error joining game: {str(e)}")
+            return False
 
     def leave_game(self):
         try:
@@ -120,6 +125,9 @@ class GameClient:
         except GuessTheWord_idl._0_GuessTheWord.exceptions.InvalidTokenException as e:
             print(f"Invalid session: {e.message}")
             return None
+        except Exception as e:
+            print(f"Error getting masked word: {str(e)}")
+            return None
 
     def get_remaining_lives(self):
         try:
@@ -127,12 +135,18 @@ class GameClient:
         except GuessTheWord_idl._0_GuessTheWord.exceptions.InvalidTokenException as e:
             print(f"Invalid session: {e.message}")
             return -1
+        except Exception as e:
+            print(f"Error getting remaining lives: {str(e)}")
+            return -1
 
     def get_time_left(self):
         try:
             return self.game_service.getTimeLeft(self.token)
         except GuessTheWord_idl._0_GuessTheWord.exceptions.InvalidTokenException as e:
             print(f"Invalid session: {e.message}")
+            return -1
+        except Exception as e:
+            print(f"Error getting time left: {str(e)}")
             return -1
 
     def get_current_round_number(self):
@@ -163,20 +177,19 @@ class GameClient:
 
     def guess_letter(self, letter):
         if not isinstance(letter, str) or len(letter) != 1:
-            print("Please provide a single character letter.")
-            return False
+            return "invalid_input"
+
         try:
-            self.game_service.guessLetter(self.token, letter)
+            self.game_service.guessLetter(self.token, letter.upper())
             return True
-        except GuessTheWord_idl._0_GuessTheWord.exceptions.InvalidTokenException as e:
-            print(f"Invalid session: {e.message}")
-            return False
-        except GuessTheWord_idl._0_GuessTheWord.exceptions.LetterAlreadyGuessedException as e:
-            print(f"Letter already guessed: {e.message}")
-            return False
-        except GuessTheWord_idl._0_GuessTheWord.exceptions.NoGuessLeftException as e:
-            print(f"No guesses left: {e.message}")
-            return False
+        except GuessTheWord_idl._0_GuessTheWord.exceptions.InvalidTokenException:
+            return "invalid_token"
+        except GuessTheWord_idl._0_GuessTheWord.exceptions.LetterAlreadyGuessedException:
+            return "already_guessed"
+        except GuessTheWord_idl._0_GuessTheWord.exceptions.NoGuessLeftException:
+            return "no_guesses_left"
+        except Exception:
+            return "error"
 
     def get_guessed_letters(self):
         try:
@@ -195,22 +208,3 @@ class GameClient:
         except Exception as e:
             print(f"Error getting leaderboard: {str(e)}")
             return None
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
