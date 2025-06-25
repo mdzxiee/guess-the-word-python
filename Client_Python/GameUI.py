@@ -39,5 +39,11 @@ class GameUI:
     else:
         print(f"\n[✗] Sorry, '{letter}' is not in the word.")
 
+    elif state == "between_rounds":
+    print("\n[~] Waiting for the next round...")
+    time.sleep(2)
+    self.current_masked_word = None
+
+
 
 
