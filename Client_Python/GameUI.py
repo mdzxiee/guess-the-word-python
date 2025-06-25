@@ -16,3 +16,13 @@ class GameUI:
     print(f"{'Rank':<5}{'Username':<20}{'Wins':<10}{'Games':<10}")
     print("-" * 45)
 
+    if state == "playing_round":
+        ...
+        print(f"ROUND {round_number}")
+        print(f"Word:            {self.format_word_display(self.current_masked_word)}")
+        print(f"Lives left:      {lives}")
+        print(f"Time left:       {server_time_left} seconds")
+        print(f"Guessed letters: {', '.join(guessed_letters) if guessed_letters else 'None'}")
+        ...
+
+
