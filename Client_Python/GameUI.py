@@ -5,3 +5,9 @@ class GameUI:
         self.client = game_client
         self.round_start_time = None
         self.current_masked_word = None
+
+    def format_word_display(self, masked_word):
+        """Formats masked word with underscores and spacing."""
+        if not masked_word:
+            return "_" * 13
+        return ''.join(['_' if char == '*' else char for char in masked_word])
