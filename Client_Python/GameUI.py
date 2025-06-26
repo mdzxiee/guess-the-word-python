@@ -24,29 +24,37 @@ class GameUI:
         try:
             leaderboard = self.client.get_leaderboard()
             if not leaderboard:
-                print("\nSorry, no leaderboard data is available right now.")
+                print("\nNo leaderboard data available. Play a game to appear here!")
                 input("\nPress Enter to continue...")
                 return
 
-            self.print_header("TOP PLAYERS", 60)
+            self.print_header("LEADERBOARD", 60)
 
-            print(f"\n{'#':<4}{'Player':<20}{'Wins':<8}{'Games':<8}{'Win Rate'}")
+            # Check if all players have 0 wins (no games played yet)
+            all_zero_wins = all(player.wins == 0 for player in leaderboard)
+
+            print(f"\n{'Rank':<6}{'Player':<20}{'Wins':<8}{'Games':<8}{'Win Rate'}")
             print("─" * 50)
 
-            for i, player in enumerate(leaderboard[:5], 1):
-                username = getattr(player, 'username', 'Unknown')
-                wins = getattr(player, 'wins', 0)
-                games = getattr(player, 'gamesPlayed', 0)
+            for i, player in enumerate(leaderboard, 1):
+                username = player.username
+                wins = player.wins
+                games = player.gamesPlayed
                 win_rate = f"{(wins / games * 100):.1f}%" if games > 0 else "0%"
 
-                print(f"{i:<4}{username:<20}{wins:<8}{games:<8}{win_rate}")
+                # Show "0" for all ranks if no games played, otherwise show actual rank
+                rank = "0" if all_zero_wins else str(i)
+                print(f"{rank:<6}{username:<20}{wins:<8}{games:<8}{win_rate}")
 
-            print("\nGreat job, everyone! Keep playing to climb the ranks.")
+            if all_zero_wins:
+                print("\nNo games played yet! Be the first to compete!")
+            else:
+                print("\nClimb the ranks by winning more games!")
+
             input("\nPress Enter to continue...")
 
         except Exception as e:
-            print(f"\nOops! We couldn't load the leaderboard right now.")
-            print("Please try again in a moment.")
+            print(f"\nError loading leaderboard: {str(e)}")
             input("\nPress Enter to continue...")
 
     def format_word_display(self, masked_word):
@@ -64,8 +72,6 @@ class GameUI:
         return formatted.strip()
 
     def game_loop(self):
-        print("\nWonderful! Let's start playing!")
-        print("Take your time and think carefully about each guess.")
 
         waiting_message_displayed = False
 
@@ -87,22 +93,22 @@ class GameUI:
                 guessed_letters = self.client.get_guessed_letters()
 
                 # Clean game display
-                print("\n" + "┌" + "─" * 48 + "┐")
-                print(f"│{f'Round {round_number}':^48}│")
-                print("├" + "─" * 48 + "┤")
-                print(f"│ Word: {self.format_word_display(self.current_masked_word):<38} │")
-                print(f"│ Lives remaining: {lives:<30} │")
-                print(f"│ Time left: {server_time_left} seconds{'':<25} │")
+                print("┌" + "─" * 56)
+                print(f"│{f'Round {round_number}':^56}│")
+                print("├" + "─" * 56 + "┤")
+                print(f"│ Word: {self.format_word_display(self.current_masked_word):<49}│")
+                print(f"│ Lives remaining: {lives:<28}{'':<10}│")
+                print(f"│ Time left: {server_time_left} seconds{'':<34}│")
 
                 if guessed_letters:
                     letters_str = ', '.join(sorted(guessed_letters))
-                    if len(letters_str) > 35:
-                        letters_str = letters_str[:32] + "..."
-                    print(f"│ Letters tried: {letters_str:<32} │")
+                    if len(letters_str) > 44:
+                        letters_str = letters_str[:43] + "..."
+                    print(f"│ Letters tried: {letters_str:<37} │")
                 else:
-                    print(f"│ Letters tried: None yet{'':<26} │")
+                    print(f"│ Letters tried: None yet{'':<31} │")
 
-                print("└" + "─" * 48 + "┘")
+                print("└" + "─" * 56 + "┘")
 
                 # Friendly input prompt
                 letter = input("\nWhat letter would you like to guess? ").strip().lower()
@@ -116,25 +122,27 @@ class GameUI:
                     result = self.client.guess_letter(letter)
 
                     if result == "already_guessed":
-                        print(f"\nYou already tried '{letter.upper()}'. How about a different letter?")
-                    elif result == True:
+                        print(f"\nYou already tried '{letter.upper()}'. Try a different one.")
+                    elif result is True:
                         self.current_masked_word = self.client.get_masked_word()
-                        print(f"\nExcellent! The letter '{letter.upper()}' is in the word!")
+                        print(f"\n[✓] Good job! The word contains '{letter}'.")
+                    elif result is False:
+                        print(f"\n[✗] Sorry, '{letter}' is not in the word.")
                     elif result == "invalid_input":
-                        print("\nPlease enter just one letter. You've got this!")
+                        print("[!] Invalid input. Enter a single letter.")
                     elif result == "no_guesses_left":
-                        print("\nNo more guesses for this round. Better luck next time!")
+                        print("[✗] No guesses left for this round.")
                     elif result == "invalid_token":
-                        print("\nYour session has expired. Please log in again.")
+                        print("[!] Session expired. Please log in again.")
                         self.client.token = None
                         self.client.username = None
                         break
-                    else:
-                        print(f"\nNot quite! The letter '{letter.upper()}' isn't in this word. Keep trying!")
 
                 except Exception as e:
-                    print(f"\nSomething went wrong with that guess. Let's try again!")
+                    print(f"Error processing guess: {e}")
                     time.sleep(0.5)
+
+
 
             elif state == "between_rounds":
                 print("\nGet ready for the next round! Taking a short break...")
@@ -155,8 +163,7 @@ class GameUI:
 
             else:
                 if not waiting_message_displayed:
-                    print("\nWaiting for other players to join...")
-                    print("The game will start soon!")
+                    print("\nThe game will start soon!")
                     waiting_message_displayed = True
                 time.sleep(0.5)
 
