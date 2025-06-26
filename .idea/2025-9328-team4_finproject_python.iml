@@ -9,7 +9,7 @@
     </content>
     <content url="file://C:/python-modules/omniORB-4.3.3/lib/python" />
     <content url="file://C:/python-modules/omniORB-4.3.3/lib/x86_win32" />
-    <orderEntry type="jdk" jdkName="Python 3.12 virtualenv at C:\python-modules\omniORB-4.3.3\omni_env" jdkType="Python SDK" />
+    <orderEntry type="jdk" jdkName="Python 3.13" jdkType="Python SDK" />
     <orderEntry type="sourceFolder" forTests="false" />
   </component>
 </module>

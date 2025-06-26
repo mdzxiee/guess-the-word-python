@@ -1,6 +1,5 @@
 import time
 
-
 class GameUI:
     def __init__(self, game_client):
         self.client = game_client
@@ -54,7 +53,6 @@ class GameUI:
         if not masked_word:
             return "_ " * 6 + "_"
 
-        # Add spaces between characters for better readability
         formatted = ""
         for char in masked_word:
             if char == '*':
@@ -86,7 +84,6 @@ class GameUI:
                 lives = self.client.get_remaining_lives()
                 guessed_letters = self.client.get_guessed_letters()
 
-                # Clean game display
                 print("\n" + "┌" + "─" * 48 + "┐")
                 print(f"│{f'Round {round_number}':^48}│")
                 print("├" + "─" * 48 + "┤")
@@ -104,7 +101,6 @@ class GameUI:
 
                 print("└" + "─" * 48 + "┘")
 
-                # Friendly input prompt
                 letter = input("\nWhat letter would you like to guess? ").strip().lower()
 
                 if len(letter) != 1 or not letter.isalpha():
