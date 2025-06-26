@@ -180,18 +180,27 @@ class GameClient:
             return "invalid_input"
 
         try:
-            # This returns None since Java method is void
+            # Store the current masked word before guessing
+            old_masked_word = self.get_masked_word()
+
+            # Make the guess (returns None since Java method is void)
             self.game_service.guessLetter(self.token, letter.upper())
 
-            # After guessing, check if the letter is in the masked word
+            # Get the new masked word after guessing
             new_masked_word = self.get_masked_word()
-            old_masked_word = self.current_masked_word if hasattr(self, 'current_masked_word') else None
 
-            # If the masked word changed (more letters revealed), it was a correct guess
-            if new_masked_word and old_masked_word and new_masked_word != old_masked_word:
-                return True
-            else:
-                return False
+            # Check if the letter appears in the newly revealed letters
+            letter_upper = letter.upper()
+            was_correct = False
+
+            # Compare each character position
+            if new_masked_word and old_masked_word and len(new_masked_word) == len(old_masked_word):
+                for old_char, new_char in zip(old_masked_word, new_masked_word):
+                    if old_char == '*' and new_char == letter_upper:
+                        was_correct = True
+                        break
+
+            return was_correct
 
         except GuessTheWord_idl._0_GuessTheWord.exceptions.InvalidTokenException:
             return "invalid_token"
