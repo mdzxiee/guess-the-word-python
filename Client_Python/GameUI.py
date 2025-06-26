@@ -8,13 +8,11 @@ class GameUI:
         self.current_masked_word = None
 
     def print_header(self, title, width=60):
-        """Print a clean header with title"""
         print("\n" + "─" * width)
         print(f"{title:^{width}}")
         print("─" * width)
 
     def print_box(self, content, width=50):
-        """Print content in a simple box"""
         print("┌" + "─" * (width - 2) + "┐")
         for line in content:
             print(f"│ {line:<{width - 4}} │")
@@ -30,7 +28,6 @@ class GameUI:
 
             self.print_header("LEADERBOARD", 60)
 
-            # Check if all players have 0 wins (no games played yet)
             all_zero_wins = all(player.wins == 0 for player in leaderboard)
 
             print(f"\n{'Rank':<6}{'Player':<20}{'Wins':<8}{'Games':<8}{'Win Rate'}")
@@ -58,17 +55,15 @@ class GameUI:
             input("\nPress Enter to continue...")
 
     def format_word_display(self, masked_word):
-        """Formats masked word with underscores and nice spacing."""
         if not masked_word:
             return "_ " * 6 + "_"
 
-        # Add spaces between characters for better readability
         formatted = ""
         for char in masked_word:
             if char == '*':
-                formatted += "_ "
+                formatted += "_"
             else:
-                formatted += char + " "
+                formatted += char + ""
         return formatted.strip()
 
     def game_loop(self):
@@ -92,7 +87,6 @@ class GameUI:
                 lives = self.client.get_remaining_lives()
                 guessed_letters = self.client.get_guessed_letters()
 
-                # Clean game display
                 print("┌" + "─" * 56)
                 print(f"│{f'Round {round_number}':^56}│")
                 print("├" + "─" * 56 + "┤")
@@ -110,7 +104,6 @@ class GameUI:
 
                 print("└" + "─" * 56 + "┘")
 
-                # Friendly input prompt
                 letter = input("\nWhat letter would you like to guess? ").strip().lower()
 
                 if len(letter) != 1 or not letter.isalpha():
@@ -142,8 +135,6 @@ class GameUI:
                     print(f"Error processing guess: {e}")
                     time.sleep(0.5)
 
-
-
             elif state == "between_rounds":
                 print("\nGet ready for the next round! Taking a short break...")
                 time.sleep(2)
@@ -168,14 +159,12 @@ class GameUI:
                 time.sleep(0.5)
 
     def show_welcome_screen(self):
-        """Display a friendly welcome screen"""
         self.print_header("GUESS THE WORD", 60)
         print("\nWelcome to the most fun word guessing game!")
         print("Challenge yourself and compete with friends.")
         print("\nPlease sign in to start playing:")
 
     def show_main_menu(self):
-        """Display the main menu with a clean design"""
         print(f"\nHello there, {self.client.username}! What would you like to do?")
 
         menu_items = [
@@ -191,7 +180,6 @@ class GameUI:
             print(item)
 
     def get_login_credentials(self):
-        """Get login credentials with friendly prompts"""
         print("\n" + "─" * 40)
         username = input("Username: ").strip()
         password = input("Password: ").strip()

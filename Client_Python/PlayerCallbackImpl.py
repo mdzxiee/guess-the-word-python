@@ -26,7 +26,7 @@ class PlayerCallbackImpl(_0_GuessTheWord__POA.PlayerCallback):
         self._game_state = "playing_round"
 
     def onGameRoundEnded(self, gameId, winnerUsername):
-        if winnerUsername:
+        if winnerUsername != "!none":
             print(f"\n[Round Over] Winner: {winnerUsername}")
         else:
             print("\n[Round Over] No winner this round")

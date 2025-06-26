@@ -5,7 +5,6 @@ from omniORB import CORBA
 import GuessTheWord_idl
 from PlayerCallbackImpl import PlayerCallbackImpl
 
-
 class GameClient:
     def __init__(self, orb, auth_service, game_service):
         self.orb = orb
@@ -194,11 +193,8 @@ class GameClient:
             was_correct = False
 
             # Compare each character position
-            if new_masked_word and old_masked_word and len(new_masked_word) == len(old_masked_word):
-                for old_char, new_char in zip(old_masked_word, new_masked_word):
-                    if old_char == '*' and new_char == letter_upper:
-                        was_correct = True
-                        break
+            if new_masked_word != old_masked_word:
+                was_correct = True
 
             return was_correct
 
