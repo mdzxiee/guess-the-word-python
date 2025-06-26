@@ -1,6 +1,5 @@
 import time
 
-
 class GameUI:
     def __init__(self, game_client):
         self.client = game_client
@@ -108,7 +107,7 @@ class GameUI:
 
                 if len(letter) != 1 or not letter.isalpha():
                     print("\nPlease enter just one letter. Give it another try!")
-                    time.sleep(1.5)
+                    time.sleep(0)
                     continue
 
                 try:
@@ -133,11 +132,11 @@ class GameUI:
 
                 except Exception as e:
                     print(f"Error processing guess: {e}")
-                    time.sleep(0.5)
+                    time.sleep(0)
 
             elif state == "between_rounds":
                 print("\nGet ready for the next round! Taking a short break...")
-                time.sleep(2)
+                time.sleep(0.5)
                 self.current_masked_word = None
                 waiting_message_displayed = False
 
@@ -156,7 +155,7 @@ class GameUI:
                 if not waiting_message_displayed:
                     print("\nThe game will start soon!")
                     waiting_message_displayed = True
-                time.sleep(0.5)
+                time.sleep(0)
 
     def show_welcome_screen(self):
         self.print_header("GUESS THE WORD", 60)
@@ -194,7 +193,7 @@ class GameUI:
                 if not self.client.login(username, password):
                     print("\nHmm, those credentials don't seem right.")
                     print("Please double-check and try again.")
-                    time.sleep(2)
+                    time.sleep(0.5)
                     continue
 
             self.show_main_menu()
@@ -216,7 +215,7 @@ class GameUI:
                 self.client.username = None
                 print("\nYou've been signed out successfully.")
                 print("Thanks for playing! Come back anytime.")
-                time.sleep(1.5)
+                time.sleep(1)
 
             elif choice == "4":
                 if self.client.token:
@@ -227,4 +226,4 @@ class GameUI:
 
             else:
                 print("\nPlease choose a number from 1 to 4.")
-                time.sleep(1)
+                time.sleep(0)
