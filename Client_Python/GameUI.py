@@ -38,7 +38,6 @@ class GameUI:
                 games = player.gamesPlayed
                 win_rate = f"{(wins / games * 100):.1f}%" if games > 0 else "0%"
 
-                # Show "0" for all ranks if no games played, otherwise show actual rank
                 rank = "0" if all_zero_wins else str(i)
                 print(f"{rank:<6}{username:<20}{wins:<8}{games:<8}{win_rate}")
 
