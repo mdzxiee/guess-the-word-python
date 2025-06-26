@@ -56,14 +56,7 @@ class GameUI:
     def format_word_display(self, masked_word):
         if not masked_word:
             return "_ " * 6 + "_"
-
-        formatted = ""
-        for char in masked_word:
-            if char == '*':
-                formatted += "_"
-            else:
-                formatted += char + ""
-        return formatted.strip()
+        return " ".join(char if char != '*' else '_' for char in masked_word)
 
     def game_loop(self):
 
@@ -107,7 +100,6 @@ class GameUI:
 
                 if len(letter) != 1 or not letter.isalpha():
                     print("\nPlease enter just one letter. Give it another try!")
-                    time.sleep(0)
                     continue
 
                 try:
@@ -132,7 +124,6 @@ class GameUI:
 
                 except Exception as e:
                     print(f"Error processing guess: {e}")
-                    time.sleep(0)
 
             elif state == "between_rounds":
                 print("\nGet ready for the next round! Taking a short break...")
@@ -155,7 +146,6 @@ class GameUI:
                 if not waiting_message_displayed:
                     print("\nThe game will start soon!")
                     waiting_message_displayed = True
-                time.sleep(0)
 
     def show_welcome_screen(self):
         self.print_header("GUESS THE WORD", 60)
@@ -226,4 +216,3 @@ class GameUI:
 
             else:
                 print("\nPlease choose a number from 1 to 4.")
-                time.sleep(0)
