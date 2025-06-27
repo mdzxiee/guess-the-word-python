@@ -1,5 +1,6 @@
 import time
 
+
 class GameUI:
     def __init__(self, game_client):
         self.client = game_client
@@ -27,24 +28,71 @@ class GameUI:
 
             self.print_header("LEADERBOARD", 60)
 
-            all_zero_wins = all(player.wins == 0 for player in leaderboard)
+            players_with_stats = []
+            for player in leaderboard:
+                win_rate = (player.wins / player.gamesPlayed * 100) if player.gamesPlayed > 0 else 0
+                players_with_stats.append({
+                    'player': player,
+                    'win_rate': win_rate,
+                    'wins': player.wins,
+                    'games': player.gamesPlayed
+                })
+
+            players_with_stats.sort(key=lambda x: (-x['win_rate'], -x['wins'], x['games']))
+
+            all_zero_wins = all(player['wins'] == 0 for player in players_with_stats)
 
             print(f"\n{'Rank':<6}{'Player':<20}{'Wins':<8}{'Games':<8}{'Win Rate'}")
             print("─" * 50)
 
-            for i, player in enumerate(leaderboard, 1):
-                username = player.username
-                wins = player.wins
-                games = player.gamesPlayed
-                win_rate = f"{(wins / games * 100):.1f}%" if games > 0 else "0%"
-
-                rank = "0" if all_zero_wins else str(i)
-                print(f"{rank:<6}{username:<20}{wins:<8}{games:<8}{win_rate}")
-
             if all_zero_wins:
-                print("\nNo games played yet! Be the first to compete!")
+                displayed_count = 0
+                for player_data in players_with_stats:
+                    player = player_data['player']
+                    username = player.username
+                    wins = player.wins
+                    games = player.gamesPlayed
+                    win_rate = f"{player_data['win_rate']:.1f}%"
+                    print(f"{'0':<6}{username:<20}{wins:<8}{games:<8}{win_rate}")
+                    displayed_count += 1
+
+                    if displayed_count >= 20:
+                        break
+                print("\nNo games won yet! Be the first to win and claim #1!")
             else:
-                print("\nClimb the ranks by winning more games!")
+                current_rank = 1
+                displayed_count = 0
+                previous_win_rate = None
+                previous_wins = None
+
+                for i, player_data in enumerate(players_with_stats):
+                    player = player_data['player']
+                    username = player.username
+                    wins = player_data['wins']
+                    games = player_data['games']
+                    win_rate_value = player_data['win_rate']
+                    win_rate = f"{win_rate_value:.1f}%"
+
+                    if previous_win_rate is not None and previous_wins is not None:
+                        if win_rate_value != previous_win_rate or wins != previous_wins:
+                            current_rank += 1
+
+                    if current_rank <= 5:
+                        print(f"{current_rank:<6}{username:<20}{wins:<8}{games:<8}{win_rate}")
+                        displayed_count += 1
+                    elif current_rank == 6 and previous_win_rate == win_rate_value and previous_wins == wins:
+                        print(f"{'5':<6}{username:<20}{wins:<8}{games:<8}{win_rate}")
+                        displayed_count += 1
+                    else:
+                        break
+
+                    previous_win_rate = win_rate_value
+                    previous_wins = wins
+
+                    if displayed_count >= 20:
+                        break
+
+                print(f"\nShowing top performers. Climb the ranks by improving your win rate!")
 
             input("\nPress Enter to continue...")
 
