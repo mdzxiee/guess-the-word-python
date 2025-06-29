@@ -11,7 +11,7 @@ def main():
         orb = CORBA.ORB_init(sys.argv, CORBA.ORB_ID)
 
         # Connect to NameService
-        obj = orb.string_to_object("corbaloc::127.0.0.1:4444/NameService")
+        obj = orb.string_to_object("corbaloc::100.115.41.83:4444/NameService")
         nc = obj._narrow(CosNaming.NamingContextExt)
         if nc is None:
             print("Failed to narrow NamingContext")
